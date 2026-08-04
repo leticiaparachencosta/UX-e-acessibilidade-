@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Segurança Digital - Melhor Idade</title>
+    <link rel=”stylesheet” href=”style.css”>
+    <style>
+        </style>
+</head>
+<body>
+
+    <!-- CAIXAS DE SELEÇÃO PARA CONTROLES DE ACESSIBILIDADE -->
+    <input type="checkbox" id="alternar-alto-contraste" class="caixa-acessibilidade">
+    <input type="checkbox" id="alternar-fonte-grande" class="caixa-acessibilidade">
+
+    <div class="recipiente-aplicativo">
+
+        <!-- BARRA DE ACESSIBILIDADE FIXA NO TOPO -->
+        <div class="barra-acessibilidade" aria-label="Controles de Acessibilidade">
+            <span><strong>Acessibilidade:</strong></span>
+            <label for="alternar-alto-contraste" class="botao-acesso" tabindex="0">
+                🌓 Alto Contraste
+            </label>
+            <label for="alternar-fonte-grande" class="botao-acesso" tabindex="0">
+                🔍 Aumentar Texto
+            </label>
+        </div>
+
+        <!-- 1. SEÇÃO INÍCIO (BANNER PRINCIPAL COM BOTÃO DE AJUDA) -->
+        <header role="banner" class="painel-destaque" id="inicio">
+            <h1>Segurança Digital para a Melhor Idade</h1>
+            <p>Navegue na internet e use seu celular com tranquilidade, clareza e proteção.</p>
+            
+            <!-- Botão que ativa a janela de ajuda usando o :target do CSS -->
+            <a href="#janela-ajuda" class="botao-ajuda" role="button">
+                🚨 PRECISA DE AJUDA AGORA?
+            </a>
+        </header>
+
+        <main role="main">
+
+            <!-- 2. SEÇÃO DICAS IMPORTANTES -->
+            <section class="cartao-secao" id="dicas">
+                <h2 class="titulo-secao">💡 Dicas Importantes</h2>
+                <p style="margin-bottom: 20px;">Três regras simples para manter no seu dia a dia ao usar o celular ou computador:</p>
+
+                <div class="grade-dicas">
+                    
+                    <!-- Dica 1 -->
+                    <div class="item-dica">
+                        <span class="numero-dica">DICA 1</span>
+                        <h3 class="titulo-dica">Não compartilhe códigos que receber por SMS</h3>
+                        <p>Se chegar uma mensagem com números dizendo ser do WhatsApp ou do banco, nunca passe esses números para ninguém. Nenhuma empresa séria pede esse código por telefone ou mensagem.</p>
+                    </div>
+
+                    <!-- Dica 2 -->
+                    <div class="item-dica">
+                        <span class="numero-dica">DICA 2</span>
+                        <h3 class="titulo-dica">Na dúvida, desligue e ligue você mesmo</h3>
+                        <p>Recebeu uma ligação dizendo que seu cartão foi clonado ou que sua conta está com problema? Desligue a chamada imediatamente e ligue para o número impresso no verso do seu cartão bancário.</p>
+                    </div>
+
+                    <!-- Dica 3 -->
+                    <div class="item-dica">
+                        <span class="numero-dica">DICA 3</span>
+                        <h3 class="titulo-dica">Cuidado com pedidos de dinheiro de "urgência"</h3>
+                        <p>Se um parente ou amigo mandar mensagem em um número novo pedindo Pix ou pagamento urgente, pare! Ligue para o número antigo dele ou confirme com outro familiar antes de enviar qualquer valor.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 3. SEÇÃO DIREITOS NA INTERNET -->
+            <section class="cartao-secao" id="direitos">
+                <h2 class="titulo-secao">📜 Seus Direitos na Internet</h2>
+                
+                <div class="conteudo-direitos">
+                    <p>Assim como na vida física, você tem direitos garantidos pela lei ao navegar na internet, fazer compras online ou usar aplicativos de banco.</p>
+
+                    <p>O <strong>Estatuto da Pessoa Idosa</strong> e a <strong>Lei Geral de Proteção de Dados (LGPD)</strong> garantem que sua privacidade e segurança devam ser respeitadas em qualquer canal digital.</p>
+
+                    <div class="destaque-direitos">
+                        <strong>Principais direitos que você possui:</strong>
+                        <ul>
+                            <li><strong>Direito ao Respeito e à Privacidade:</strong> Nenhuma empresa pode vender ou espalhar seus dados pessoais sem a sua autorização expressa.</li>
+                            <li><strong>Direito à Informação Clara:</strong> Contratos, termos de uso e comprovantes de compras online devem ter letras legíveis e linguagem fácil de entender.</li>
+                            <li><strong>Direito ao Cancelamento:</strong> Comprou algo pela internet e se arrependeu? Você tem até 7 dias após o recebimento para cancelar a compra e receber seu dinheiro de volta.</li>
+                            <li><strong>Direito ao Atendimento Humano:</strong> Se um aplicativo ou site não resolver seu problema com robôs, você tem o direito de ser atendido por uma pessoa de verdade.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SEÇÃO COMO SABER SE ESTOU CAINDO EM UM GOLPE -->
+            <section class="cartao-secao" id="golpes">
+                <h2 class="titulo-secao">⚠️ Como Saber se Estou Caindo em um Golpe?</h2>
+                <p style="margin-bottom: 20px;">Os golpistas tentam criar situações de ansiedade ou pressa. Fique atento caso perceba alguma destas <strong>atitudes suspeitas</strong>:</p>
+
+                <ul class="lista-suspeita">
+                    
+                    <li class="item-suspeito">
+                        <span class="icone-suspeito">⏳</span>
+                        <div class="texto-suspeito">
+                            <strong>Sensação de extrema urgência:</strong>
+                            <p>A pessoa diz que você precisa pagar ou transferir dinheiro "agora mesmo", senão perderá sua conta, terá o nome sujo ou seu parente ficará em perigo.</p>
+                        </div>
+                    </li>
+
+                    <li class="item-suspeito">
+                        <span class="icone-suspeito">🤫</span>
+                        <div class="texto-suspeito">
+                            <strong>Pedido de segredo:</strong>
+                            <p>A pessoa pede para você "não contar a ninguém", nem aos seus filhos, netos ou ao gerente do banco. Quem age com honestidade não esconde as coisas.</p>
+                        </div>
+                    </li>
+
+                    <li class="item-suspeito">
+                        <span class="icone-suspeito">🎁</span>
+                        <div class="texto-suspeito">
+                            <strong>Ganho muito fácil ou prêmio inesperado:</strong>
+                            <p>Mensagens informando que você ganhou uma grande quantia de dinheiro, sorteio ou prêmio, mas precisa pagar uma "taxa" antes para receber.</p>
+                        </div>
+                    </li>
+
+                    <li class="item-suspeito">
+                        <span class="icone-suspeito">🔗</span>
+                        <div class="texto-suspeito">
+                            <strong>Links estranhos enviados por mensagem:</strong>
+                            <p>Endereços de sites cheios de letras e números aleatórios enviados por SMS ou WhatsApp prometendo recadastramento de benefícios ou atualização do banco.</p>
+                        </div>
+                    </li>
+
+                </ul>
+            </section>
+
+        </main>
+
+        <!-- JANELA FLUTUANTE DE AJUDA RÁPIDA -->
+        <div id="janela-ajuda" class="fundo-janela-modal" role="dialog" aria-labelledby="titulo-janela">
+            <div class="caixa-janela-modal">
+                <h2 id="titulo-janela">🚨 Ajuda Imediata</h2>
+                <p><strong>Aconteceu algo estranho ou acha que caiu em um golpe?</strong></p>
+                <p>Mantenha a calma e siga estes passos simples:</p>
+
+                <ul style="text-align: left; margin-bottom: 25px; padding-left: 20px;">
+                    <li style="margin-bottom: 10px;">Ligue para seu parente ou pessoa de confiança mais próxima.</li>
+                    <li style="margin-bottom: 10px;">Se envolveu conta bancária, ligue no número do seu banco e peça o bloqueio preventivo.</li>
+                    <li style="margin-bottom: 10px;">Em emergências graves, entre em contato com as autoridades.</li>
+                </ul>
+
+                <a href="tel:190" class="botao-ajuda" style="margin-bottom: 15px; text-decoration: none;">
+                    📞 Ligar para a Polícia (190)
+                </a>
+
+                <a href="#inicio" class="botao-fechar-janela">
+                    Voltar para a página principal
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>Guia de Acessibilidade e Segurança Digital. Desenvolvido para proteger você no mundo virtual.</p>
+            <a href="#inicio" class="voltar-ao-topo">⬆ Voltar ao topo da página</a>
+        </footer>
+
+    </div>
+
+</body>
+</html>
+       

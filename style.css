@@ -1,0 +1,341 @@
+ /* CONFIGURAÇÕES DE BASE E RESET DE ACESSIBILIDADE */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --cor-fundo: #f4f7fa;
+            --cor-texto: #1a1a1a;
+            --cor-cartao: #ffffff;
+            --cor-principal: azul;
+            --cor-principal-destaque: #003366;
+            --cor-alerta: #c92a2a;
+            --cor-alerta-destaque: #a61e1e;
+            --cor-sucesso: #1e7e34;
+            --cor-borda: #c0c0c0;
+            --tamanho-fonte-base: 20px;
+            --altura-linha-base: 1.6;
+        }
+
+        /* MODO ALTO CONTRASTE (CSS PURO VIA CAIXA DE SELEÇÃO) */
+        #alternar-alto-contraste:checked ~ .recipiente-aplicativo {
+            --cor-fundo: #000000;
+            --cor-texto: #ffffff;
+            --cor-cartao: #121212;
+            --cor-principal: #ffcc00;
+            --cor-principal-destaque: #e6b800;
+            --cor-alerta: #ff5555;
+            --cor-alerta-destaque: #ff3333;
+            --cor-sucesso: #66ff66;
+            --cor-borda: #ffffff;
+        }
+
+        #alternar-alto-contraste:checked ~ .recipiente-aplicativo .painel-destaque {
+            background-color: #1a1a1a;
+            border-color: #ffcc00;
+        }
+
+        #alternar-alto-contraste:checked ~ .recipiente-aplicativo .botao-ajuda {
+            background-color: #ffcc00;
+            color: #000000;
+        }
+
+        /* AUMENTAR FONTE (CSS PURO VIA CAIXA DE SELEÇÃO) */
+        #alternar-fonte-grande:checked ~ .recipiente-aplicativo {
+            --tamanho-fonte-base: 24px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-size: var(--tamanho-fonte-base);
+            line-height: var(--altura-linha-base);
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        /* OCULTAR CAIXAS DE SELEÇÃO DE CONTROLE */
+        .caixa-acessibilidade {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* BARRA DE ACESSIBILIDADE FIXA NO TOPO */
+        .barra-acessibilidade {
+            background-color: var(--cor-cartao);
+            border: 3px solid var(--cor-principal);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .botao-acesso {
+            display: inline-block;
+            background-color: var(--cor-principal);
+            color: #ffffff;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            border: 2px solid transparent;
+            user-select: none;
+        }
+
+        .botao-acesso:hover, .botao-acesso:focus {
+            background-color: var(--cor-principal-destaque);
+            outline: 3px solid #000000;
+        }
+
+        /* ESTRUTURA PRINCIPAL DO APLICATIVO */
+        .recipiente-aplicativo {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        /* 1. SEÇÃO INÍCIO (BANNER PRINCIPAL COM BOTÃO DE AJUDA) */
+        .painel-destaque {
+            background-color: var(--cor-cartao);
+            border: 4px solid var(--cor-principal);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .painel-destaque h1 {
+            font-size: 2.2rem;
+            color: var(--cor-principal);
+            margin-bottom: 15px;
+        }
+
+        .painel-destaque p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .botao-ajuda {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: var(--cor-alerta);
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s ease;
+        }
+
+        .botao-ajuda:hover, .botao-ajuda:focus {
+            background-color: var(--cor-alerta-destaque);
+            outline: 3px solid #000000;
+        }
+
+        /* ESTILO DAS SEÇÕES (CARTÕES) */
+        .cartao-secao {
+            background-color: var(--cor-cartao);
+            border: 3px solid var(--cor-borda);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .titulo-secao {
+            font-size: 1.8rem;
+            color: var(--cor-principal);
+            border-bottom: 4px solid var(--cor-principal);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* 2. SEÇÃO DICAS IMPORTANTES */
+        .grade-dicas {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .item-dica {
+            background-color: var(--cor-fundo);
+            border-left: 8px solid var(--cor-principal);
+            border-top: 1px solid var(--cor-borda);
+            border-right: 1px solid var(--cor-borda);
+            border-bottom: 1px solid var(--cor-borda);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .numero-dica {
+            display: inline-block;
+            background-color: var(--cor-principal);
+            color: #ffffff;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .titulo-dica {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--cor-principal);
+        }
+
+        /* 3. SEÇÃO DIREITOS NA INTERNET */
+        .conteudo-direitos p {
+            margin-bottom: 18px;
+        }
+
+        .destaque-direitos {
+            background-color: var(--cor-fundo);
+            border: 2px dashed var(--cor-principal);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .destaque-direitos ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+
+        .destaque-direitos li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+        }
+
+        .destaque-direitos li::before {
+            content: "⚖️";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* 4. SEÇÃO COMO SABER SE ESTOU CAINDO EM UM GOLPE */
+        .lista-suspeita {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .item-suspeito {
+            background-color: rgba(201, 42, 42, 0.08);
+            border: 2px solid var(--cor-alerta);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .icone-suspeito {
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .texto-suspeito strong {
+            color: var(--cor-alerta);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* JANELA DE AJUDA FLUTUANTE (JANELA MODAL VIA :TARGET) */
+        .fundo-janela-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .fundo-janela-modal:target {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .caixa-janela-modal {
+            background-color: var(--cor-cartao);
+            border: 4px solid var(--cor-alerta);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .caixa-janela-modal h2 {
+            color: var(--cor-alerta);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .caixa-janela-modal p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .botao-fechar-janela {
+            display: inline-block;
+            background-color: var(--cor-principal);
+            color: #ffffff;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .botao-fechar-janela:hover, .botao-fechar-janela:focus {
+            background-color: var(--cor-principal-destaque);
+        }
+
+        /* RODAPÉ */
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 2px solid var(--cor-borda);
+            margin-top: 40px;
+        }
+
+        .voltar-ao-topo {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--cor-principal);
+            font-weight: bold;
+            text-decoration: underline;
+        }
